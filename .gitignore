@@ -24,12 +24,7 @@ wheels/
 venv/
 env/
 ENV/
-.venv
-
-# Environment variables (SECRETS!)
-.env
-.env.local
-.env.*.local
+.venv/
 
 # IDE
 .vscode/
@@ -43,12 +38,16 @@ ENV/
 Thumbs.db
 
 # Data (local only)
-data/raw/*.pdf
-data/eval/*.json
-data/raw/*
-data/eval/*
+data/raw/
+data/eval/
+data/*.pdf
 
-# Vector store (local only)
+# Environment variables (SECRETS!)
+.env
+.env.local
+.env.*.local
+
+# Qdrant data (local only)
 qdrant_data/
 test_qdrant_data/
 
@@ -60,10 +59,28 @@ logs/
 .coverage
 .pytest_cache/
 htmlcov/
+.pytest_cache/
 
 # Model cache (large files)
 ~/.cache/huggingface/
 ~/.cache/torch/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Infrastructure
+infrastructure/docker/Dockerfile.build
+infrastructure/docker/*.img
+infrastructure/terraform/.terraform/
+infrastructure/terraform/terraform.tfstate*
+infrastructure/terraform/.terraform.lock.hcl
+
+# Azure
+*.pem
+*.key
+*.pub
+*.crt
+*.key
 
 # Temporary files
 *.tmp
@@ -71,5 +88,5 @@ htmlcov/
 temp/
 tmp/
 
-# Jupyter
-.ipynb_checkpoints/
+# Mac OS
+.DS_Store
