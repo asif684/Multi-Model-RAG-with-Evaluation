@@ -106,3 +106,419 @@ logging:
   level: "INFO"
   format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
   file: "logs/rag.log"
+
+# ============================================
+# Langfuse Observability Settings
+# ============================================
+langfuse:
+  enabled: true
+  public_key: ""  # Set via LANGFUSE_PUBLIC_KEY env var
+  secret_key: ""  # Set via LANGFUSE_SECRET_KEY env var
+  host: "https://cloud.langfuse.com"  # Or self-hosted URL
+  trace_level: "DEBUG"  # DEBUG, INFO, WARNING, ERROR
+  trace_sample_rate: 1.0  # 0.0 to 1.0
+  flush_interval: 10  # seconds
+  trace_rag_queries: true
+  trace_retrieval: true
+  trace_reranking: true
+  trace_generation: true
+  log_user_feedback: true
+  log_evaluation_scores: true
+
+# ============================================
+# Azure Configuration
+# ============================================
+azure:
+  tenant_id: ""  # Set via AZURE_TENANT_ID env var
+  client_id: ""  # Set via AZURE_CLIENT_ID env var
+  client_secret: ""  # Set via AZURE_CLIENT_SECRET env var
+  subscription_id: ""  # Set via AZURE_SUBSCRIPTION_ID env var
+  resource_group: ""  # Set via AZURE_RESOURCE_GROUP env var
+  location: "eastus"
+  authority: "https://login.microsoftonline.com"
+  redirect_uri: "http://localhost:8000/callback"
+  scopes:
+    - "https://management.azure.com/.default"
+    - "https://graph.microsoft.com/.default"
+    - "https://storage.azure.com/.default"
+    - "https://vault.azure.net/.default"
+  # RBAC
+  subscription_id: ""  # For RBAC manager
+  # ACR
+  acr_registry_name: ""  # Set via ACR_REGISTRY_NAME env var
+  acr_resource_group: ""
+  acr_username: ""
+  acr_password: ""
+  # VM/VMSS
+  vm_resource_group: ""
+  vm_name: ""
+  vm_location: "eastus"
+  vm_size: "Standard_D4s_v3"
+  vm_admin_username: "azureuser"
+  vm_ssh_key_path: "~/.ssh/id_rsa.pub"
+  # Network
+  vnet_name: "rag-vnet"
+  subnet_name: "rag-subnet"
+  vnet_address_space: "10.0.0.0/16"
+  subnet_address_prefix: "10.0.1.0/24"
+  public_ip_name: "rag-pip"
+  nsg_name: "rag-nsg"
+  # ACR
+  acr_registry_name: ""
+  acr_resource_group: ""
+  acr_sku: "Premium"
+  acr_admin_user_enabled: true
+  # VMSS
+  vmss_name: "rag-vmss"
+  vmss_instance_count: 3
+  vmss_min_instances: 1
+  vmss_max_instances: 10
+  vmss_vm_size: "Standard_D4s_v3"
+  vmss_upgrade_policy: "Automatic"
+  # ACR
+  acr_sku: "Premium"
+  acr_admin_user_enabled: true
+  acr_location: "eastus"
+  acr_admin_user_enabled: true
+
+# ============================================
+# Langfuse Observability Settings
+# ============================================
+langfuse:
+  enabled: true
+  public_key: ""  # Set via LANGFUSE_PUBLIC_KEY env var
+  secret_key: ""  # Set via LANGFUSE_SECRET_KEY env var
+  host: "https://cloud.langfuse.com"  # Or self-hosted URL
+  trace_level: "DEBUG"  # DEBUG, INFO, WARNING, ERROR
+  trace_sample_rate: 1.0  # 0.0 to 1.0
+  flush_interval: 10  # seconds
+  trace_rag_queries: true
+  trace_retrieval: true
+  trace_reranking: true
+  trace_generation: true
+  log_user_feedback: true
+  log_evaluation_scores: true
+
+# ============================================
+# Azure Configuration
+# ============================================
+azure:
+  tenant_id: ""  # Set via AZURE_TENANT_ID env var
+  client_id: ""  # Set via AZURE_CLIENT_ID env var
+  client_secret: ""  # Set via AZURE_CLIENT_SECRET env var
+  subscription_id: ""  # Set via AZURE_SUBSCRIPTION_ID env var
+  resource_group: ""  # Set via AZURE_RESOURCE_GROUP env var
+  location: "eastus"
+  authority: "https://login.microsoftonline.com"
+  redirect_uri: "http://localhost:8000/callback"
+  scopes:
+    - "https://management.azure.com/.default"
+    - "https://graph.microsoft.com/.default"
+    - "https://storage.azure.com/.default"
+    - "https://vault.azure.com/.default"
+  # RBAC
+  subscription_id: ""  # For RBAC manager
+  # ACR
+  acr_registry_name: ""  # Set via ACR_REGISTRY_NAME env var
+  acr_resource_group: ""
+  acr_username: ""
+  acr_password: ""
+  # VM/VMSS
+  vm_resource_group: ""
+  vm_name: ""
+  vm_location: "eastus"
+  vm_size: "Standard_D4s_v3"
+  vm_admin_username: "azureuser"
+  vm_ssh_key_path: "~/.ssh/id_rsa.pub"
+  # Network
+  vnet_name: "rag-vnet"
+  subnet_name: "rag-subnet"
+  vnet_address_space: "10.0.0.0/16"
+  subnet_address_prefix: "10.0.1.0/24"
+  public_ip_name: "rag-pip"
+  nsg_name: "rag-nsg"
+  # ACR
+  acr_registry_name: ""
+  acr_resource_group: ""
+  acr_sku: "Premium"
+  acr_admin_user_enabled: true
+  # VMSS
+  vmss_name: "rag-vmss"
+  vmss_instance_count: 3
+  vmss_min_instances: 1
+  vmss_max_instances: 10
+  vmss_vm_size: "Standard_D4s_v3"
+  vmss_upgrade_policy: "Automatic"
+  # ACR
+  acr_sku: "Premium"
+  acr_admin_user_enabled: true
+  acr_location: "eastus"
+  acr_admin_user_enabled: true
+
+# ============================================
+# ACR (Azure Container Registry) Settings
+# ============================================
+acr:
+  registry_name: ""  # Set via ACR_REGISTRY_NAME env var
+  resource_group: ""  # Set via ACR_RESOURCE_GROUP env var
+  subscription_id: ""  # Set via AZURE_SUBSCRIPTION_ID env var
+  location: "eastus"
+  sku: "Premium"  # Basic, Standard, Premium
+  admin_user_enabled: true
+  public_network_access: "Enabled"  # Enabled, Disabled
+  zone_redundancy: "Disabled"  # Enabled, Disabled
+  encryption:
+    enabled: true
+    key_vault_key_id: ""  # Set for customer-managed keys
+  geo_replication:
+    enabled: false
+    locations: []
+  webhook:
+    enabled: false
+    service_uri: ""
+    actions:
+      - "push"
+      - "delete"
+    network_rules:
+      default_action: "Allow"
+      ip_rules: []
+      virtual_network_rules: []
+  admin_user_enabled: true
+
+# ============================================
+# Azure VM / VMSS Settings
+# ============================================
+azure_vm:
+  subscription_id: ""
+  resource_group: ""
+  location: "eastus"
+  vm_size: "Standard_D4s_v3"
+  admin_username: "azureuser"
+  ssh_key_path: "~/.ssh/id_rsa.pub"
+  admin_password: ""  # Optional, if not using SSH keys
+  image_publisher: "Canonical"
+  image_offer: "0001-com-ubuntu-server-jammy"
+  image_sku: "22_04-lts-gen2"
+  image_version: "latest"
+  os_disk_size_gb: 128
+  os_disk_type: "Premium_LRS"
+  data_disks: []
+  availability_set_id: ""
+  availability_zone: ""
+  tags: {}
+  custom_data: ""  # Base64 encoded cloud-init
+  # Network
+  vnet_name: "rag-vnet"
+  subnet_name: "rag-subnet"
+  vnet_address_space: "10.0.0.0/16"
+  subnet_address_prefix: "10.0.1.0/24"
+  public_ip_name: "rag-pip"
+  public_ip_sku: "Standard"
+  public_ip_allocation: "Static"
+  nsg_name: "rag-nsg"
+  nsg_rules: []
+  private_ip_allocation: "Dynamic"
+  private_ip_address: ""
+  enable_accelerated_networking: false
+  dns_servers: []
+  # VMSS
+  vmss_name: "rag-vmss"
+  instance_count: 3
+  min_instances: 1
+  max_instances: 10
+  vm_size: "Standard_D4s_v3"
+  upgrade_policy_mode: "Automatic"
+  single_placement_group: true
+  overprovision: true
+  platform_fault_domain_count: 5
+  platform_update_domain_count: 5
+  health_probe_path: "/health"
+  health_probe_port: 8080
+  health_probe_interval: 15
+  unhealthy_threshold: 2
+
+# ============================================
+# ACR (Azure Container Registry) Settings
+# ============================================
+acr:
+  registry_name: ""
+  resource_group: ""
+  subscription_id: ""
+  location: "eastus"
+  sku: "Premium"
+  admin_user_enabled: true
+  public_network_access: "Enabled"
+  zone_redundancy: "Disabled"
+  encryption:
+    enabled: true
+    key_vault_key_id: ""
+  geo_replication:
+    enabled: false
+    locations: []
+  webhook:
+    enabled: false
+    service_uri: ""
+    actions:
+      - "push"
+      - "delete"
+  network_rules:
+    default_action: "Allow"
+    ip_rules: []
+    virtual_network_rules: []
+  admin_user_enabled: true
+
+# ============================================
+# Azure Virtual Machine / VMSS Settings
+# ============================================
+azure_vm:
+  subscription_id: ""
+  resource_group: ""
+  location: "eastus"
+  vm_size: "Standard_D4s_v3"
+  admin_username: "azureuser"
+  ssh_key_path: "~/.ssh/id_rsa.pub"
+  admin_password: ""
+  image_publisher: "Canonical"
+  image_offer: "0001-com-ubuntu-server-jammy"
+  image_sku: "22_04-lts-gen2"
+  image_version: "latest"
+  os_disk_size_gb: 128
+  os_disk_type: "Premium_LRS"
+  data_disks: []
+  availability_set_id: ""
+  availability_zone: ""
+  tags: {}
+  custom_data: ""
+  # Network
+  vnet_name: "rag-vnet"
+  subnet_name: "rag-subnet"
+  vnet_address_space: "10.0.0.0/16"
+  subnet_address_prefix: "10.0.1.0/24"
+  public_ip_name: "rag-pip"
+  public_ip_sku: "Standard"
+  public_ip_allocation: "Static"
+  nsg_name: "rag-nsg"
+  nsg_rules: []
+  private_ip_allocation: "Dynamic"
+  private_ip_address: ""
+  enable_accelerated_networking: false
+  dns_servers: []
+  # VMSS
+  vmss_name: "rag-vmss"
+  instance_count: 3
+  min_instances: 1
+  max_instances: 10
+  vm_size: "Standard_D4s_v3"
+  upgrade_policy_mode: "Automatic"
+  single_placement_group: true
+  overprovision: true
+  platform_fault_domain_count: 5
+  platform_update_domain_count: 5
+  health_probe_path: "/health"
+  health_probe_port: 8080
+  health_probe_interval: 15
+  unhealthy_threshold: 2
+
+# ============================================
+# ACR (Azure Container Registry) Settings
+# ============================================
+acr:
+  registry_name: ""
+  resource_group: ""
+  subscription_id: ""
+  location: "eastus"
+  sku: "Premium"
+  admin_user_enabled: true
+  public_network_access: "Enabled"
+  zone_redundancy: "Disabled"
+  encryption:
+    enabled: true
+    key_vault_key_id: ""
+  geo_replication:
+    enabled: false
+    locations: []
+  webhook:
+    enabled: false
+    service_uri: ""
+    actions:
+      - "push"
+      - "delete"
+  network_rules:
+    default_action: "Allow"
+    ip_rules: []
+    virtual_network_rules: []
+  admin_user_enabled: true
+
+# ============================================
+# Azure Virtual Machine / VMSS Settings
+# ============================================
+azure_vm:
+  subscription_id: ""
+  resource_group: ""
+  location: "eastus"
+  vm_size: "Standard_D4s_v3"
+  admin_username: "azureuser"
+  ssh_key_path: "~/.ssh/id_rsa.pub"
+  admin_password: ""
+  image_publisher: "Canonical"
+  image_offer: "0001-com-ubuntu-server-jammy"
+  image_sku: "22_04-lts-gen2"
+  image_version: "latest"
+  os_disk_size_gb: 128
+  os_disk_type: "Premium_LRS"
+  data_disks: []
+  availability_set_id: ""
+  availability_zone: ""
+  tags: {}
+  custom_data: ""
+  # Network
+  vnet_name: "rag-vnet"
+  subnet_name: "rag-subnet"
+  vnet_address_space: "10.0.0.0/16"
+  subnet_address_prefix: "10.0.1.0/24"
+  public_ip_name: "rag-pip"
+  public_ip_sku: "Standard"
+  public_ip_allocation: "Static"
+  nsg_name: "rag-nsg"
+  nsg_rules: []
+  private_ip_allocation: "Dynamic"
+  private_ip_address: ""
+  enable_accelerated_networking: false
+  dns_servers: []
+  # VMSS
+  vmss_name: "rag-vmss"
+  instance_count: 3
+  min_instances: 1
+  max_instances: 10
+  vm_size: "Standard_D4s_v3"
+  upgrade_policy_mode: "Automatic"
+  single_placement_group: true
+  overprovision: true
+  platform_fault_domain_count: 5
+  platform_update_domain_count: 5
+  health_probe_path: "/health"
+  health_probe_port: 8080
+  health_probe_interval: 15
+  unhealthy_threshold: 2
+
+# ============================================
+# Evaluation Settings (RAGAS)
+# ============================================
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - context_precision
+    - context_recall
+    - context_relevancy
+  test_set_size: 20
+  llm_model: "llama-3.1-70b-versatile"
+  embedding_model: "BAAI/bge-small-en-v1.5"
+
+# ============================================
+# Logging Settings
+# ============================================
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/rag.log"
