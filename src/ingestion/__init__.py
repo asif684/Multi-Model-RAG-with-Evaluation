@@ -1,7 +1,7 @@
 """
 Ingestion module for multi-modal PDF processing.
 
-This module provides the complete ingestion pipeline for extracting
+Provides the complete ingestion pipeline for extracting
 text, tables, and images from PDF documents.
 
 Components:
