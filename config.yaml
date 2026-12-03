@@ -1,0 +1,108 @@
+# Multi-Model RAG Configuration
+
+# ============================================
+# Embedding Model Settings
+# ============================================
+embedding:
+  model: "BAAI/bge-small-en-v1.5"
+  device: "cpu"  # Options: cpu, cuda, mps
+  batch_size: 32
+  normalize_embeddings: true
+
+# ============================================
+# LLM Settings (Groq)
+# ============================================
+llm:
+  provider: "groq"
+  model: "llama-3.1-70b-versatile"
+  temperature: 0.1
+  max_tokens: 2048
+  top_p: 0.9
+  stream: false
+
+# ============================================
+# Vision LLM Settings (for image description)
+# ============================================
+vision_llm:
+  provider: "groq"
+  model: "llama-3.2-90b-vision-preview"
+  temperature: 0.1
+  max_tokens: 1024
+
+# ============================================
+# Reranker Settings
+# ============================================
+reranker:
+  model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  device: "cpu"
+  batch_size: 16
+
+# ============================================
+# Qdrant Vector Database Settings
+# ============================================
+qdrant:
+  host: "localhost"
+  port: 6333
+  api_key: null  # Set if auth enabled
+  https: false
+  collections:
+    text: "text_chunks"
+    table: "table_chunks"
+    image: "image_chunks"
+  vector_size: 384  # bge-small-en-v1.5 dimension
+  distance: "Cosine"
+
+# ============================================
+# Retrieval Settings
+# ============================================
+retrieval:
+  top_k: 5
+  rerank_top_k: 3
+  rrf_k: 60
+  score_threshold: 0.3
+
+# ============================================
+# Chunking Settings
+# ============================================
+chunking:
+  chunk_size: 512
+  chunk_overlap: 50
+  min_chunk_size: 100
+  separators: ["\n\n", "\n", ". ", " ", ""]
+
+# ============================================
+# Document Ingestion Settings
+# ============================================
+ingestion:
+  strategy: "fast"  # Options: auto, fast, hi_res, ocr_only
+  extract_images: true
+  extract_tables: true
+  table_as_markdown: true
+  image_description_prompt: |
+    Describe this image in detail. Focus on:
+    1. What type of visual it is (chart, diagram, photo, table, etc.)
+    2. Key data, labels, or text visible
+    3. The apparent purpose or meaning
+    Be concise but comprehensive.
+
+# ============================================
+# Evaluation Settings (RAGAS)
+# ============================================
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - context_precision
+    - context_recall
+    - context_relevancy
+  test_set_size: 20
+  llm_model: "llama-3.1-70b-versatile"
+  embedding_model: "BAAI/bge-small-en-v1.5"
+
+# ============================================
+# Logging Settings
+# ============================================
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/rag.log"

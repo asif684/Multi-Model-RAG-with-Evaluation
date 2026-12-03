@@ -1,0 +1,30 @@
+# Core PDF Processing & Multi-modal
+unstructured[pdf,local-inference]==0.27.39
+sentence-transformers==3.0.1
+qdrant-client==1.9.1
+groq==0.5.0
+
+# RAGAS Evaluation
+ragas==0.2.5
+langchain==0.2.16
+langchain-community==0.2.16
+
+# Utilities
+pyyaml==6.0.1
+python-dotenv==1.0.1
+tqdm==4.66.5
+pillow==10.4.0
+pandas==2.2.2
+numpy==1.26.4
+
+# Optional: FastAPI for API server
+fastapi==0.112.2
+uvicorn==0.30.6
+
+# Testing
+pytest==8.3.2
+pytest-asyncio==0.23.3
+pytest-cov==5.0.0
+
+# Cross-encoder for reranking
+sentence-transformers==3.0.1
