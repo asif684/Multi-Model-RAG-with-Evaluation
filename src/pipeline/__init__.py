@@ -1,7 +1,9 @@
 """
 Pipeline module for end-to-end RAG operations.
 
-Provides complete RAG pipeline integrating all components.
+Provides complete RAG pipeline integrating all components:
+document ingestion, embedding generation, vector storage, multi-modal retrieval,
+cross-encoder reranking, and answer generation.
 
 Components:
 - RAGPipeline: Complete pipeline (ingestion + retrieval + generation)

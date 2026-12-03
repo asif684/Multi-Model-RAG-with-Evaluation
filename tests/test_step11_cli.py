@@ -177,22 +177,19 @@ def test_api_routes():
         routes = [route.path for route in app.routes]
         expected_routes = ["/health", "/query", "/ingest", "/evaluate", "/stats", "/config"]
 
-        print(f"  [OK] Found {len(routes)} routes")
+        print(f"  [OK] Found {len(app.routes)} routes")
         for route in expected_routes:
             if route in routes:
                 print(f"       [OK] {route}")
             else:
                 print(f"       [MISSING] {route}")
 
-        # Also check that we have all expected routes
         missing = [r for r in expected_routes if r not in routes]
         if missing:
             print(f"  [FAIL] Missing routes: {missing}")
             return False
 
         return True
-
-        return all(r in routes for r in expected_routes)
 
     except Exception as e:
         print(f"  [FAIL] API routes test failed: {e}")
